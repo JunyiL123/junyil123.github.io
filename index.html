@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-phase="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A private portfolio design prototype with an interactive solarpunk rooftop.">
+<title>Field Notes | Rooftop prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main id="world" class="world">
+<section id="outside" class="location exterior" aria-label="Solar rooftop garden">
+<div class="scene" id="scene">
+<canvas id="gardenCanvas" width="480" height="270" class="tile-canvas" aria-label="Pixel-art solarpunk rooftop"></canvas>
+<div class="clock" id="clock" role="group" aria-label="Current New York time"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 5v3m12 9h-3M17 29v-3M5 17h3" stroke="currentColor" stroke-width="1.4"/><path class="clock-hour" d="M17 17V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="clock-minute" d="M17 17V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="17" cy="17" r="1.8" fill="currentColor"/></svg><span><strong id="time">--:--</strong><small id="period">NYC local time</small></span></div>
+<button type="button" class="battery-badge energy-meter" id="meter" aria-label="Open energy tracker; battery 44% charged" aria-haspopup="dialog" aria-controls="energyDialog"><svg viewBox="0 0 46 23" aria-hidden="true"><rect x="1.5" y="2" width="39" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M41 8h3v7h-3" fill="currentColor"/><rect x="5" y="5.5" width="32" height="12" fill="#344e43"/><rect class="badge-fill" id="badgeCharge" x="5" y="5.5" width="14.08" height="12" fill="#88bc65"/></svg></button>
+<button id="enterRoom" type="button" class="tile-target" style="left:57.083%;top:44.815%;width:9.792%;height:25.926%" aria-label="Enter the house"></button>
+<button id="wind" type="button" class="tile-target" style="left:14.583%;top:30.370%;width:6.250%;height:24.444%" aria-label="Release wind turbine brake" aria-pressed="false"></button>
+<button id="robot" type="button" class="tile-target" style="left:29.58%;top:44.44%;width:12.5%;height:16.30%" aria-label="Charge supply robot" aria-pressed="false"></button>
+<button id="ventilation" type="button" class="tile-target" style="left:51.04%;top:26.67%;width:8.33%;height:9.63%" aria-label="Disable automatic greenhouse ventilation" aria-pressed="true"></button>
+<button id="pump" type="button" class="tile-target" style="left:25.208%;top:51.481%;width:6.250%;height:10.370%" aria-label="Turn on water pump" aria-pressed="false"></button>
+<button id="crank" type="button" class="tile-target" style="left:47.708%;top:57.407%;width:3.333%;height:7.407%" aria-label="Turn hand crank to generate electricity"></button>
+<span class="sr" id="announcement" aria-live="polite"></span>
+</div>
+</section>
+<section id="study" class="location study" aria-label="Inside the study" hidden>
+<div class="study-art">
+<canvas id="studyCanvas" width="480" height="270" class="tile-canvas" aria-label="Pixel-art reading room"></canvas>
+<div class="clock" id="indoorClock" role="group" aria-label="Current New York time"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 5v3m12 9h-3M17 29v-3M5 17h3" stroke="currentColor" stroke-width="1.4"/><path class="clock-hour" d="M17 17V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="clock-minute" d="M17 17V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="17" cy="17" r="1.8" fill="currentColor"/></svg><span><strong id="indoorTime">--:--</strong><small id="indoorPeriod">NYC local time</small></span></div>
+<button type="button" class="battery-badge energy-meter" id="indoorMeter" aria-label="Open energy tracker; battery 44% charged" aria-haspopup="dialog" aria-controls="energyDialog"><svg viewBox="0 0 46 23" aria-hidden="true"><rect x="1.5" y="2" width="39" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M41 8h3v7h-3" fill="currentColor"/><rect x="5" y="5.5" width="32" height="12" fill="#344e43"/><rect class="badge-fill" id="indoorCharge" x="5" y="5.5" width="14.08" height="12" fill="#88bc65"/></svg></button>
+<div id="emergencyWarning" class="emergency-warning" role="status" hidden>Emergency generator activated! Go outside to charge the battery!</div>
+<button type="button" class="tile-target room-target" data-open-panel="books" style="left:9.167%;top:15.556%;width:12.917%;height:25.926%" aria-label="Open book recommendations"><span>Books</span></button>
+<button type="button" class="tile-target room-target" id="openMonitor" aria-haspopup="dialog" aria-controls="monitorDialog" style="left:35.833%;top:38.519%;width:11.875%;height:17.037%" aria-label="Open research projects"><span>Projects</span></button>
+<button type="button" class="tile-target room-target" data-open-panel="writing" style="left:48.958%;top:50.741%;width:8.333%;height:7.407%" aria-label="Open blog"><span>Blog</span></button>
+<button type="button" class="tile-target room-target" data-open-panel="about" style="left:67.083%;top:38.519%;width:7.500%;height:13.704%" aria-label="Open about from framed portrait"><span>About</span></button>
+<button type="button" class="tile-target room-target" data-open-panel="harden" style="left:24.167%;top:11.481%;width:9.375%;height:22.222%" aria-label="Open James Harden portrait"></button>
+<button type="button" class="tile-target room-target" data-open-panel="film1" style="left:60.000%;top:12.222%;width:7.292%;height:18.519%" aria-label="Open film recommendation one"></button>
+<button type="button" class="tile-target room-target" data-open-panel="film2" style="left:67.917%;top:12.222%;width:7.292%;height:18.519%" aria-label="Open film recommendation two"></button>
+<button type="button" class="tile-target room-target" data-open-panel="film3" style="left:75.833%;top:12.222%;width:7.292%;height:18.519%" aria-label="Open film recommendation three"></button>
+<button type="button" class="tile-target pet-target" style="left:24.792%;top:71.852%;width:14.167%;height:13.704%" data-pet="shepherd" aria-label="Pet German shepherd, Hanhan" aria-describedby="shepherdBio"><span class="pet-bio" id="shepherdBio" role="tooltip">Hanhan. Male. Three years old. Likes food.</span></button>
+<button type="button" class="tile-target pet-target" style="left:59.583%;top:71.852%;width:14.167%;height:13.704%" data-pet="lab" aria-label="Pet Labrador retriever, Meimei" aria-describedby="labBio"><span class="pet-bio" id="labBio" role="tooltip">Meimei. Female. Four years old. Loves food.</span></button>
+<button id="exitDoor" type="button" class="tile-target" style="left:85.417%;top:15.185%;width:7.292%;height:24.444%" aria-label="Leave house"></button>
+</div>
+</section>
+</main>
+<dialog id="energyDialog" class="energy-dialog" aria-labelledby="energyTitle">
+ <div class="energy-panel">
+  <header class="energy-panel-header"><div><span>SIMULATED ROOFTOP POWER</span><h2 id="energyTitle">Energy tracker</h2></div><button id="closeEnergy" type="button" aria-label="Close energy tracker">×</button></header>
+  <div class="energy-scroll" tabindex="0">
+   <div class="energy-totals">
+    <div class="energy-total"><span>Clean electricity used</span><strong id="totalUsed">0.0 Wh</strong></div>
+    <div class="energy-total"><span>Clean electricity captured</span><strong id="totalGenerated">0.0 Wh</strong></div>
+    <div class="energy-total"><span>Battery</span><strong id="batteryWh">44.0 / 100 Wh</strong></div>
+   </div>
+   <h3>Consumption</h3>
+   <table class="energy-table"><thead><tr><th scope="col">Device</th><th scope="col">Estimated power</th><th scope="col">Used this visit</th></tr></thead><tbody>
+    <tr><th scope="row">Supply robot charger</th><td id="robotOutput">60 W · 75% · Docked · 0 trips</td><td data-energy="robot">0.0 Wh</td></tr>
+    <tr><th scope="row">Greenhouse ventilation</th><td id="greenhouseOutput">15 W · Auto / idle</td><td data-energy="ventilation">0.0 Wh</td></tr>
+    <tr><th scope="row">Water pump</th><td>20 W</td><td data-energy="pump">0.0 Wh</td></tr>
+    <tr><th scope="row">House lighting (night)</th><td>12 W</td><td data-energy="house">0.0 Wh</td></tr>
+    <tr><th scope="row">Desk computer (gallery open)</th><td>15 W</td><td data-energy="computer">0.0 Wh</td></tr>
+    <tr class="backup-energy"><th scope="row">Emergency lighting (backup)</th><td>3 W</td><td data-energy="backup">0.0 Wh</td></tr>
+   </tbody></table>
+   <h3>Generation</h3>
+   <div class="weather-credit"><span id="weatherStatus">Offline · simulated weather</span><a id="weatherAttribution" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" hidden>Weather: Open-Meteo</a><a id="weatherLicence" href="https://open-meteo.com/en/licence" target="_blank" rel="noopener noreferrer" hidden>CC BY 4.0</a></div>
+   <table class="energy-table"><thead><tr><th scope="col">Source</th><th scope="col">Model output</th><th scope="col">Captured this visit</th></tr></thead><tbody>
+    <tr><th scope="row">Solar panels</th><td id="solarOutput">0 W</td><td data-energy="solar">0.0 Wh</td></tr>
+    <tr><th scope="row">Wind turbine</th><td id="windOutput">0 W · Calm</td><td data-energy="wind">0.0 Wh</td></tr>
+    <tr><th scope="row">Hand crank</th><td>6 Wh per turn</td><td data-energy="crank">0.0 Wh</td></tr>
+   </tbody></table>
+
+  </div>
+ </div>
+</dialog>
+<dialog id="contentDialog" class="object-dialog" aria-labelledby="objectTitle">
+  <div class="object-frame" id="objectFrame">
+    <header class="object-bar"><button id="objectBack" type="button" hidden>Back</button><h2 id="objectTitle">Study</h2><button id="closePanel" type="button" aria-label="Return to study">×</button></header>
+    <div id="objectBody" class="object-body"></div>
+  </div>
+</dialog>
+<dialog id="monitorDialog" class="monitor-dialog" aria-labelledby="monitorTitle">
+  <div class="monitor-frame" id="monitorFrame">
+    <div class="monitor-screen">
+      <header class="monitor-top">
+        <div><span class="monitor-brand">FIELD NOTES / PROJECTS</span><h2 id="monitorTitle">Projects/Research</h2></div>
+        <button id="closeMonitor" type="button" aria-label="Return to study">×</button>
+      </header>
+      <div class="monitor-scroll" id="projectList" tabindex="0" aria-label="Scrollable project gallery">
+        <article class="project-card">
+          <div class="project-art brand-curriculum"><img src="art/logos/georgia-tech.png" alt="Georgia Tech logo" decoding="async"></div>
+          <div class="project-copy"><div class="project-meta"><span class="project-tag">Georgia Tech AISRL · curriculum</span><span class="project-date">Dec 2026 – Present</span></div><h3>Interactive activation steering</h3><p class="project-contribution">Core Project Member, AI Safety Research Lab at Georgia Tech</p><p>Developing a hands-on mechanistic interpretability curriculum for learners without access to formal classes, fellowships, or significant compute resources.</p><p class="project-status">Work in progress</p><a href="https://aisrl.github.io/lab/" target="_blank" rel="noopener noreferrer">View curriculum</a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art brand-swarm"><img src="art/logos/caiac.png" alt="CAIAC logo" decoding="async"></div>
+          <div class="project-copy"><div class="project-meta"><span class="project-tag">CAIAC Advanced Technical Fellowship capstone · multi-agent safety</span><span class="project-date">Dec 2026</span></div><h3>Swarm oversight and collusion</h3><p>With the rise of swarm agent attacks, we investigate two paradigms of event clustering for collusion detection. Hybrids supporting event-event and agent-agent graphs improve malicious event retrieval on CollusionBench in final-report audits, though not in every audit setting. Other experiments explore how attack geometries can affect collusion detection.</p><p class="project-contribution">My contribution: event clustering.</p><div class="project-links"><a href="https://github.com/JunyiL123/CAIAC-Capstone" target="_blank" rel="noopener noreferrer">View repository</a><a href="https://docs.google.com/presentation/d/1-83dxZZbT9yBUUNhTf7mgIQ82GLgP5q3g0slzeqSjQ0/" target="_blank" rel="noopener noreferrer">Slideshow summary</a></div></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art brand-steering"><img src="art/logos/neurips.svg" alt="NeurIPS logo" decoding="async"></div>
+          <div class="project-copy"><div class="project-meta"><span class="project-tag">NeurIPS competition · AI alignment</span><span class="project-date">Dec 2026</span></div><h3>NeurIPS Steerability Challenge</h3><p>Co-led a CAIAC research group funded by a BlueDot Rapid Grant. We built a hybrid steering approach for honesty, combining prompt-steering replacement with honesty and brevity system prompts while evaluating the impact on general capabilities.</p><p class="project-status">Submission currently being graded.</p><a href="https://github.com/JunyiL123/NeurIPS-Steerability-Challenge" target="_blank" rel="noopener noreferrer">View repository</a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art brand-bluedot"><img src="art/logos/bluedot.svg" alt="BlueDot Impact logo" decoding="async"></div>
+          <div class="project-copy"><div class="project-meta"><span class="project-tag">BlueDot · Technical AI Safety Project Sprint</span><span class="project-date">Oct–Nov 2026</span></div><h3>Can AI assistants improve collusion detection?</h3><p>This project sprint complements <a href="https://arxiv.org/abs/2601.21112" target="_blank" rel="noopener noreferrer" class="project-citation">Arike et al. (2026)</a>’s findings on information access in LLM monitoring. My experiments showed that additional information given to the judge via assistant reporting can increase the false-positive rate, and that optimal detection strategies did not generalize across the games tested.</p><a href="https://docs.google.com/presentation/d/1GSFCdUVVoRum5mdaFSD8AwScfkWEJpasPycvcLo2xyU/" target="_blank" rel="noopener noreferrer">Slideshow summary</a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art brand-apart"><img src="art/logos/apart.svg" alt="Apart Research logo" decoding="async"></div>
+          <div class="project-copy"><div class="project-meta"><span class="project-tag">Apart × CeSIA · AI Incident Response Hackathon</span><span class="project-date">Sep 2026</span></div><h3>Evaluating Containment of AI Agents</h3><p>Mapped the OpenAI Hugging Face breach onto nine containment standards that the attack bypassed and built an evaluation system to test defenses against documented attacks in simulation.</p><p class="project-contribution">Top 10% of 231 project submissions; qualified for Apart’s partner funds for future research.</p><a href="https://apartresearch.com/sprints/projects/evaluating-containment-of-ai-agents-a-ninerule-standard-for-verifiable-sandbox-security-7dph" target="_blank" rel="noopener noreferrer">View project and report</a></div>
+        </article>
+        <article class="project-card">
+          <div class="project-art brand-attribution"><img src="art/logos/acl.svg" alt="Association for Computational Linguistics logo" decoding="async"></div>
+          <div class="project-copy"><div class="project-meta"><span class="project-tag">ACL SRW · publication</span><span class="project-date">Apr 2026</span></div><h3>Analyzing Hate Speech Amplification on Fringe Platforms</h3><p class="project-contribution">ML student researcher under Professor Musa Malik</p><p>Fine-tuned DeBERTa-v3 and used XGBoost and SHAP to identify features that predict the virality of hate speech threads, finding that ideological friction in early comments was predictive of longer threads.</p><a href="https://openreview.net/forum?id=n6YOuLF8rw" target="_blank" rel="noopener noreferrer">View paper</a></div>
+        </article>
+      </div>
+    </div>
+    <div class="monitor-bezel" aria-hidden="true"><span>FIELD NOTES</span><span class="monitor-led"></span></div>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script><script type="module" src="room.js"></script><script type="module" src="monitor.js"></script><script type="module" src="objects.js"></script>
+</body>
+</html>

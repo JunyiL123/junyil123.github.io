@@ -1,0 +1,7 @@
+CAIAC: logo image provided by site owner.
+NeurIPS: https://neurips.cc/static/core/img/NeurIPS-logo.svg
+Georgia Tech: https://www.gatech.edu/themes/custom/gatech/images/gatech-color_logo.png
+ACL: https://www.aclweb.org/portal/themes/acl_prosody/images/favicon.svg
+BlueDot Impact: https://bluedot.org/images/logo/icon-on-blue.svg
+Apart Research: https://apartresearch.com/icon.svg?icon.1559caroykp0-.svg
+Organization marks identify the project venue or affiliation, not endorsement.
