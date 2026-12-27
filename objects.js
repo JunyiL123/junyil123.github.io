@@ -105,7 +105,7 @@ function render(animate=false){
  case 'writing':{
   title.textContent='Blog';
   const notebook=button('Blog',()=>go({type:'blog-index'}),'notebook-cover');
-  notebook.append(element('span','notebook-decoration','FIELD NOTES'));
+  notebook.append(element('span','notebook-decoration','JUNYI LIU'));
   body.append(notebook);break;
  }
  case 'blog-index':{
