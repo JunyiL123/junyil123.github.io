@@ -2,10 +2,14 @@ const $=id=>document.getElementById(id);
 const outside=$('outside'),study=$('study'),world=$('world');
 const door=$('enterRoom'),exit=$('exitDoor'),dialog=$('contentDialog');
 let current='outside',transitionTimer=null;
+const doorPrompt=$('doorPrompt');
+function dismissDoorPrompt(){doorPrompt.hidden=true;}
+setTimeout(dismissDoorPrompt,3000);
 function showLocation(next,animate=true){
  if(next===current&&!transitionTimer)return;
  clearTimeout(transitionTimer);
  const entering=next==='study';
+ if(entering)dismissDoorPrompt();
  const outgoing=entering?outside:study;
  const incoming=entering?study:outside;
  if(dialog.open)dialog.close();

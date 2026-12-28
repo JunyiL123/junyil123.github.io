@@ -398,7 +398,7 @@ body{font-family:var(--pixel-font)}
 
 .weather-credit a[hidden]{display:none}
 
-/* A non-blocking welcome prompt, shown only on the rooftop. */
+/* A non-blocking welcome prompt, shown for three seconds on page load. */
 .door-prompt{
  position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);
  z-index:4;max-width:calc(100% - 20px);width:max-content;
@@ -406,11 +406,12 @@ body{font-family:var(--pixel-font)}
  border:2px solid #97b39b;box-shadow:3px 3px 0 #243e3b88;
  font:600 clamp(.9rem,1.5vw,1.25rem)/1.25 var(--pixel-font);
  text-align:center;pointer-events:none;
- animation:doorPromptAppear .4s ease-out .35s both;
+ animation:doorPromptAppear 3s linear both;
 }
 @keyframes doorPromptAppear{
- from{opacity:0;transform:translate(-50%,6px)}
- to{opacity:1;transform:translate(-50%,0)}
+ 0%,10%{opacity:0;transform:translate(-50%,6px)}
+ 23%,88%{opacity:1;transform:translate(-50%,0)}
+ 100%{opacity:0;transform:translate(-50%,0)}
 }
 @media(max-width:600px){.door-prompt{padding:5px 9px;bottom:4%}}
 @media(prefers-reduced-motion:reduce){.door-prompt{animation:none!important}}
