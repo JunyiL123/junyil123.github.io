@@ -397,3 +397,20 @@ body{font-family:var(--pixel-font)}
 @media(max-width:600px){.blog-entry{padding:13px 10px}.blog-full-text p{font-size:1.0625rem;line-height:1.6}.blog-article{padding:15px 14px}.emergency-warning{top:35px;max-width:83%}}
 
 .weather-credit a[hidden]{display:none}
+
+/* A non-blocking welcome prompt, shown only on the rooftop. */
+.door-prompt{
+ position:absolute;left:50%;bottom:4.5%;transform:translateX(-50%);
+ z-index:4;max-width:calc(100% - 20px);width:max-content;
+ padding:8px 16px;background:#314f4b;color:#f3e6bd;
+ border:2px solid #97b39b;box-shadow:3px 3px 0 #243e3b88;
+ font:600 clamp(.9rem,1.5vw,1.25rem)/1.25 var(--pixel-font);
+ text-align:center;pointer-events:none;
+ animation:doorPromptAppear .4s ease-out .35s both;
+}
+@keyframes doorPromptAppear{
+ from{opacity:0;transform:translate(-50%,6px)}
+ to{opacity:1;transform:translate(-50%,0)}
+}
+@media(max-width:600px){.door-prompt{padding:5px 9px;bottom:4%}}
+@media(prefers-reduced-motion:reduce){.door-prompt{animation:none!important}}
