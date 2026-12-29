@@ -4,7 +4,7 @@ const door=$('enterRoom'),exit=$('exitDoor'),dialog=$('contentDialog');
 let current='outside',transitionTimer=null;
 const doorPrompt=$('doorPrompt');
 function dismissDoorPrompt(){doorPrompt.hidden=true;}
-setTimeout(dismissDoorPrompt,3000);
+setTimeout(dismissDoorPrompt,5000);
 function showLocation(next,animate=true){
  if(next===current&&!transitionTimer)return;
  clearTimeout(transitionTimer);
